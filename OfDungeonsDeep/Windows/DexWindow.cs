@@ -69,8 +69,10 @@ public class DexWindow : DeepDungeonWindow {
 
             if (Plugin.StorageManager.Enemies.TryGetValue(dungeonType, out var floorEnemies)) {
                 if (floorEnemies.TryGetValue(floorSet * 10 + 1, out var enemies)) {
+                    var index = 0;
                     foreach (var enemy in enemies.OrderBy(Plugin.GetEnemyName)) {
-                        if (ImGui.Selectable(Plugin.GetEnemyName(enemy), selectedEnemy == enemy)) {
+                        // The "##index" suffix is hidden; it keeps enemies that share a name from sharing an ImGui ID.
+                        if (ImGui.Selectable($"{Plugin.GetEnemyName(enemy)}##{index++}", selectedEnemy == enemy)) {
                             selectedEnemy = enemy;
                         }
                     }
@@ -80,7 +82,7 @@ public class DexWindow : DeepDungeonWindow {
             if (Plugin.StorageManager.Floorsets.TryGetValue(dungeonType, out var floorSets)) {
                 if (floorSets.TryGetValue(floorSet * 10 + 1, out var floorInfo)) {
                     ImGui.PushStyleColor(ImGuiCol.Text, KnownColor.Orange.Vector());
-                    if (ImGui.Selectable(Plugin.GetEnemyName(floorInfo), selectedEnemy == floorInfo)) {
+                    if (ImGui.Selectable($"{Plugin.GetEnemyName(floorInfo)}##boss", selectedEnemy == floorInfo)) {
                         selectedEnemy = floorInfo;
                     }
                     ImGui.PopStyleColor();

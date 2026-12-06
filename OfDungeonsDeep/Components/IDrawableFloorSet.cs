@@ -83,7 +83,10 @@ public interface IDrawableFloorSet {
         
         ImGui.Separator();
         
-        if (Notes is not null) {
+        if (string.IsNullOrWhiteSpace(Notes)) {
+            ImGuiHelpers.ScaledDummy(5.0f);
+            ImGui.TextWrapped("No notes are available for this set of floors, which means either that there's nothing special about them, or that this is a work in progress. Let's pray it's the former.");
+        } else {
             foreach (var line in Notes.Split(
             new string[] { "\r\n", "\r", "\n", "\n*", "\r\n*", "\r*", "* " },
             StringSplitOptions.None)) {

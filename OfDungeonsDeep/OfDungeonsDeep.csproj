@@ -3,7 +3,7 @@
 
     <PropertyGroup>
         <PackageProjectUrl>https://github.com/NotNite/OfDungeonsDeep.git</PackageProjectUrl>
-        <Version>1.1.15.0</Version>
+        <Version>1.1.15.1</Version>
         <TargetFramework>net10.0-windows</TargetFramework>
     </PropertyGroup>
 

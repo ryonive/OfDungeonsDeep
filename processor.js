@@ -80,8 +80,8 @@ async function main() {
         break;
     
       case "heavenly nuppeppo":
-        if(data.attack_damage == 3026) return 7378; // WAR
-        if(data.attack_damage == 5504) return 7379; // MNK
+        if(data.attack_damage == 5504) return 7378; // WAR
+        if(data.attack_damage == 3026) return 7379; // MNK
         if(data.attack_damage == 6285) return 7380; // WHM
         
       case "heavenly gozu":
@@ -351,9 +351,11 @@ async function main() {
       }
       floorsets[type][floorsetId] = floorset;
 
+      // Pad the key ourselves: an unquoted `floorset: 091` in the compendium is read as the number 91,
+      // but the plugin looks the note up as "091".
       const builtNote = buildNote(notes(data.boss_notes));
       if (builtNote)
-        strings[`FloorsetNote_${type}_${data.floorset}`] = builtNote;
+        strings[`FloorsetNote_${type}_${String(floorsetId).padStart(3, "0")}`] = builtNote;
     }
   }
 
